@@ -86,6 +86,26 @@
   .row svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--red)}
   .row .k{font-size:12px;color:var(--muted)}
   .row .v{font-size:15px;margin-top:1px;word-break:break-word}
+  .row{flex:1;min-width:0}
+  .line{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+  .line .row{border-bottom:none}
+  .copy{
+    flex:none;display:flex;align-items:center;gap:4px;
+    border:1px solid var(--line);background:#fff;color:var(--muted);
+    font:inherit;font-size:12px;font-weight:500;
+    padding:6px 10px;border-radius:999px;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;transition:all .15s;
+  }
+  .copy svg{width:14px;height:14px}
+  .copy:active{transform:scale(.95)}
+  .copy.done{color:#1a7f37;border-color:#b7e1c1;background:#effaf2}
+  .toast{
+    position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));
+    transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    background:#16181d;color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;
+    transition:all .2s;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
   footer{text-align:center;color:#9aa0a8;font-size:12px;margin-top:22px}
 </style>
 </head>
@@ -133,18 +153,27 @@
     <section class="section">
       <div class="label">Contact</div>
       <div class="rows">
+        <div class="line">
         <a class="row" href="tel:+16462368289">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
           <div><div class="k">Mobile / WhatsApp</div><div class="v">+1 646 236 8289</div></div>
         </a>
+        <button class="copy" type="button" data-copy="+16462368289" aria-label="Copy phone number"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copy</span></button>
+        </div>
+        <div class="line">
         <a class="row" href="mailto:fanhaoyang@xfusion.com">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
           <div><div class="k">Email</div><div class="v">fanhaoyang@xfusion.com</div></div>
         </a>
+        <button class="copy" type="button" data-copy="fanhaoyang@xfusion.com" aria-label="Copy email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copy</span></button>
+        </div>
+        <div class="line">
         <a class="row" href="https://maps.google.com/?q=V%C3%B6lklinger+Stra%C3%9Fe+33a,+40221+D%C3%BCsseldorf" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <div><div class="k">Office</div><div class="v">Völklinger Straße 33a<br>40221 Düsseldorf, Germany</div></div>
         </a>
+        <button class="copy" type="button" data-copy="Völklinger Straße 33a, 40221 Düsseldorf, Germany" aria-label="Copy address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copy</span></button>
+        </div>
         <a class="row" href="https://www.xfusion.com/de" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"/></svg>
           <div><div class="k">Website</div><div class="v">www.xfusion.com/de</div></div>
@@ -155,5 +184,37 @@
 
   <footer>xFusion Technologies Deutschland GmbH</footer>
 </div>
+
+<div class="toast" id="toast">Copied</div>
+<script>
+(function(){
+  var toast=document.getElementById('toast'), t;
+  function fallback(text){
+    var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, text.length);
+    var ok=false; try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+  function done(btn, text){
+    btn.classList.add('done'); btn.querySelector('span').textContent='Copied';
+    toast.textContent='Copied: '+text; toast.classList.add('show');
+    clearTimeout(t); t=setTimeout(function(){
+      toast.classList.remove('show'); btn.classList.remove('done');
+      btn.querySelector('span').textContent='Copy';
+    },1600);
+  }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var text=btn.getAttribute('data-copy');
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text).then(function(){done(btn,text);},
+          function(){ if(fallback(text)) done(btn,text); });
+      } else if(fallback(text)) done(btn,text);
+    });
+  });
+})();
+</script>
 </body>
 </html>
