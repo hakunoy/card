@@ -1,0 +1,12 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Jiang;Hao;;;
+FN:Hao Jiang
+ORG:xFusion Technologies Deutschland GmbH
+TITLE:Product & Solution Manager
+TEL;TYPE=CELL:+491746765754
+EMAIL;TYPE=INTERNET,WORK:jianghao@xfusion.com
+ADR;TYPE=WORK:;;Voelklinger Strasse 33a;Duesseldorf;;40221;Germany
+URL:https://www.xfusion.com/de
+NOTE:xFusion Europe - AI server and compute infrastructure solutions
+END:VCARD
