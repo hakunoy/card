@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14161a">
+<title>Hao Jiang · xFusion Europe</title>
+<meta name="description" content="Product &amp; Solution Manager, xFusion Europe">
+<meta property="og:title" content="Hao Jiang · xFusion Europe">
+<meta property="og:description" content="Product &amp; Solution Manager, xFusion Europe">
+<style>
+  :root{
+    --red:#e3141f; --red-dark:#b80f18;
+    --ink:#16181d; --muted:#6b707a; --line:#eceef1;
+    --bg:#f4f5f7; --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg)}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); -webkit-font-smoothing:antialiased;
+    min-height:100vh; display:flex; justify-content:center;
+    padding:0 0 calc(32px + env(safe-area-inset-bottom));
+  }
+  .wrap{width:100%;max-width:440px}
+  .cover{
+    height:150px;
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(227,20,31,.55) 0%, rgba(227,20,31,0) 55%),
+      linear-gradient(135deg,#14161a 0%,#262a31 100%);
+    position:relative;
+  }
+  .brand{
+    position:absolute;left:24px;top:calc(22px + env(safe-area-inset-top));
+    color:#fff;font-weight:700;letter-spacing:.2px;font-size:17px;
+  }
+  .brand b{color:var(--red)}
+  .brand span{font-weight:500;opacity:.75;margin-left:6px;font-size:14px}
+  .card{
+    background:var(--card);margin:-56px 16px 0;border-radius:22px;
+    padding:0 22px 24px;position:relative;
+    box-shadow:0 10px 30px rgba(20,22,26,.08),0 1px 3px rgba(20,22,26,.06);
+  }
+  .avatar{
+    width:112px;height:112px;border-radius:50%;object-fit:cover;display:block;
+    border:4px solid #fff;margin:0 auto;transform:translateY(-50%);
+    box-shadow:0 6px 18px rgba(20,22,26,.18);background:#ddd;
+  }
+  .head{text-align:center;margin-top:-40px}
+  h1{font-size:24px;font-weight:700;letter-spacing:-.3px;line-height:1.2}
+  h1 small{display:block;font-size:15px;font-weight:500;color:var(--muted);margin-top:2px;letter-spacing:0}
+  .role{margin-top:10px;font-size:15px;font-weight:600}
+  .org{margin-top:2px;font-size:14px;color:var(--muted)}
+
+  .save{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    margin:22px 0 14px;padding:15px 18px;border-radius:14px;
+    background:var(--red);color:#fff;text-decoration:none;font-weight:600;font-size:16px;
+    box-shadow:0 6px 16px rgba(227,20,31,.28);
+    transition:background .15s, transform .1s;
+  }
+  .save:active{transform:scale(.98);background:var(--red-dark)}
+  .save svg{width:20px;height:20px}
+
+  .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .act{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    padding:12px 4px;border-radius:14px;background:#f6f7f9;
+    color:var(--ink);text-decoration:none;font-size:12px;font-weight:500;
+    transition:background .15s, transform .1s;
+  }
+  .act:active{transform:scale(.96);background:#eef0f3}
+  .act svg{width:22px;height:22px;color:var(--ink)}
+
+  .section{margin-top:24px}
+  .label{font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .about{font-size:15px;line-height:1.55;color:#33363d}
+  .rows{border-top:1px solid var(--line)}
+  .row{
+    display:flex;gap:14px;align-items:flex-start;padding:13px 2px;
+    border-bottom:1px solid var(--line);text-decoration:none;color:inherit;
+  }
+  .row svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--red)}
+  .row .k{font-size:12px;color:var(--muted)}
+  .row .v{font-size:15px;margin-top:1px;word-break:break-word}
+  .row{flex:1;min-width:0}
+  .line{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+  .line .row{border-bottom:none}
+  .copy{
+    flex:none;display:flex;align-items:center;gap:4px;
+    border:1px solid var(--line);background:#fff;color:var(--muted);
+    font:inherit;font-size:12px;font-weight:500;
+    padding:6px 10px;border-radius:999px;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;transition:all .15s;
+  }
+  .copy svg{width:14px;height:14px}
+  .copy:active{transform:scale(.95)}
+  .copy.done{color:#1a7f37;border-color:#b7e1c1;background:#effaf2}
+  .toast{
+    position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));
+    transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    background:#16181d;color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;
+    transition:all .2s;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  footer{text-align:center;color:#9aa0a8;font-size:12px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="cover"><div class="brand"><b>x</b>Fusion<span>Europe</span></div></div>
+
+  <main class="card">
+    <img class="avatar" src="data:image/jpeg;base64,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" alt="Hao Jiang">
+    <div class="head">
+      <h1>Hao Jiang</h1>
+      <div class="role">Product &amp; Solution Manager</div>
+      <div class="org">xFusion Technologies Deutschland GmbH</div>
+    </div>
+
+    <a class="save" href="Hao-Jiang.vcf">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+      Save Contact
+    </a>
+
+    <nav class="actions">
+      <a class="act" href="tel:+491746765754">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+        Call
+      </a>
+      <a class="act" href="https://wa.me/491746765754" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/><path d="M9 9.2c.3 1.6 1.9 3.6 3.9 4.6l1.2-1 1.8.8c-.2 1-1 1.6-2 1.6-2.9 0-6-3-6-5.9 0-1 .6-1.8 1.6-2l.8 1.8z" fill="currentColor" stroke="none"/></svg>
+        WhatsApp
+      </a>
+      <a class="act" href="mailto:jianghao@xfusion.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+        Email
+      </a>
+    </nav>
+
+    <section class="section">
+      <div class="label">About</div>
+      <p class="about">Thousands of Projects &amp; $20M+ Proven | Configuration, Pricing, Strategy &amp; more</p>
+    </section>
+
+    <section class="section">
+      <div class="label">Contact</div>
+      <div class="rows">
+        <div class="line">
+        <a class="row" href="tel:+491746765754">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+          <div><div class="k">Mobile / WhatsApp</div><div class="v">+49 174 6765754</div></div>
+        </a>
+        <button class="copy" type="button" data-copy="+491746765754" aria-label="Copy mobile / whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copy</span></button>
+        </div>
+        <div class="line">
+        <a class="row" href="mailto:jianghao@xfusion.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg>
+          <div><div class="k">Email</div><div class="v">jianghao@xfusion.com</div></div>
+        </a>
+        <button class="copy" type="button" data-copy="jianghao@xfusion.com" aria-label="Copy email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copy</span></button>
+        </div>
+        <div class="line">
+        <a class="row" href="https://maps.google.com/?q=V%C3%B6lklinger+Stra%C3%9Fe+33a%2C+40221+D%C3%BCsseldorf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <div><div class="k">Office</div><div class="v">Völklinger Straße 33a<br>40221 Düsseldorf, Germany</div></div>
+        </a>
+        <button class="copy" type="button" data-copy="Völklinger Straße 33a, 40221 Düsseldorf, Germany" aria-label="Copy office"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copy</span></button>
+        </div>
+        <a class="row" href="https://www.xfusion.com/de" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"/></svg>
+          <div><div class="k">Website</div><div class="v">www.xfusion.com/de</div></div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>xFusion Technologies Deutschland GmbH</footer>
+</div>
+<div class="toast" id="toast">Copied</div>
+<script>
+(function(){
+  var toast=document.getElementById('toast'), t;
+  function fallback(text){
+    var ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, text.length);
+    var ok=false; try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta); return ok;
+  }
+  function done(btn, text){
+    btn.classList.add('done'); btn.querySelector('span').textContent='Copied';
+    toast.textContent='Copied: '+text; toast.classList.add('show');
+    clearTimeout(t); t=setTimeout(function(){
+      toast.classList.remove('show'); btn.classList.remove('done');
+      btn.querySelector('span').textContent='Copy';
+    },1600);
+  }
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var text=btn.getAttribute('data-copy');
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text).then(function(){done(btn,text);},
+          function(){ if(fallback(text)) done(btn,text); });
+      } else if(fallback(text)) done(btn,text);
+    });
+  });
+})();
+</script>
+</body>
+</html>
